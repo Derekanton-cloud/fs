@@ -1,0 +1,591 @@
+Program 6
+
+
+// ===== 1. Create Objects (4 Ways) =====
+
+// Object Literal
+const student = { name: "Asha", age: 20 };
+
+// new Object()
+const emp = new Object();
+emp.id = 101;
+emp.name = "Rahul";
+
+// Constructor Function
+function Car(name) {
+    this.name = name;
+}
+const c1 = new Car("Toyota");
+
+// Object.create()
+const proto = { type: "Human" };
+const person = Object.create(proto);
+person.name = "Priya";
+
+
+// ===== 2. Functions (4 Types) =====
+
+// Named Function
+function add(a, b) {
+    return a + b;
+}
+
+// Arrow Function
+const mul = (a, b) => a * b;
+
+// Anonymous Function
+const sub = function(a, b) {
+    return a - b;
+};
+
+// Function Expression
+const div = function(a, b) {
+    return a / b;
+};
+
+
+// ===== 3. Display Output =====
+
+console.log(student, emp, c1, person);
+
+console.log(add(5,2));
+console.log(mul(5,2));
+console.log(sub(5,2));
+console.log(div(5,2));
+
+
+// ===== 4. Iterate Object =====
+
+for (let key in student) {
+    console.log(key + " : " + student[key]);
+}
+
+
+
+Program 8
+
+
+const fs = require("fs");
+const path = require("path");
+
+const folderPath = "./"; // current folder
+
+fs.readdir(folderPath, { withFileTypes: true }, (err, items) => {
+    if (err) {
+        console.log(JSON.stringify({ error: err.message }, null, 2));
+        return;
+    }
+
+    const result = items.map(item => ({
+        name: item.name,
+        type: item.isDirectory() ? "directory" : "file"
+    }));
+
+    console.log(JSON.stringify(result, null, 2));
+});
+
+
+Program 9
+
+server.js:
+
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+app.use(express.static("public"));
+
+let users = [], results = [];
+
+app.post("/register", (req, res) => {
+  users.push(req.body);
+  res.send("Registered");
+});
+
+app.post("/login", (req, res) => {
+  res.send(users.some(u =>
+    u.username === req.body.username &&
+    u.password === req.body.password
+  ) ? "Success" : "Fail");
+});
+
+app.post("/submit", (req, res) => {
+  results.push(req.body);
+  res.send("Saved");
+});
+
+app.get("/results", (req, res) => res.json(results));
+
+app.listen(3000, () => console.log("Running on 3000"));
+
+
+
+html:
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Register</h3>
+<input id="ruser" placeholder="user">
+<input id="rpass" placeholder="pass">
+<button onclick="register()">Register</button>
+
+<h3>Login</h3>
+<input id="luser" placeholder="user">
+<input id="lpass" placeholder="pass">
+<button onclick="login()">Login</button>
+
+<div id="quiz" style="display:none;">
+  <h3>Quiz</h3>
+
+  <p>1. 2+2?</p>
+  <input type="radio" name="q1" value="4">4
+  <input type="radio" name="q1" value="3">3
+
+  <p>2. Capital of India?</p>
+  <input type="radio" name="q2" value="Delhi">Delhi
+  <input type="radio" name="q2" value="Mumbai">Mumbai
+
+  <p>3. JS?</p>
+  <input type="radio" name="q3" value="JavaScript">JavaScript
+  <input type="radio" name="q3" value="Java">Java
+
+  <br><br>
+  <button onclick="submitQuiz()">Submit</button>
+</div>
+
+<br><br>
+<button onclick="viewResults()">View Results</button>
+
+<h3>Results:</h3>
+<ul id="resultList"></ul>
+
+<script>
+let user = "";
+
+// helper (reduces repetition)
+const post = (url, data) =>
+  fetch(url, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(data)
+  }).then(r => r.text());
+
+// Register
+function register() {
+  post("/register", { username: ruser.value, password: rpass.value })
+    .then(alert);
+}
+
+// Login
+function login() {
+  post("/login", { username: luser.value, password: lpass.value })
+    .then(d => d === "Success"
+      ? (user = luser.value, quiz.style.display = "block")
+      : alert("Fail"));
+}
+
+// Submit Quiz
+function submitQuiz() {
+  let s = ["q1","q2","q3"].reduce((score, q, i) => {
+    const ans = ["4","Delhi","JavaScript"][i];
+    return score + (document.querySelector(`input[name="${q}"]:checked`)?.value === ans);
+  }, 0);
+
+  post("/submit", { username: user, score: s })
+    .then(() => alert("Score: " + s));
+}
+
+// View Results
+function viewResults() {
+  fetch("/results")
+    .then(r => r.json())
+    .then(data => {
+      resultList.innerHTML = data
+        .map(r => `<li>${r.username} : ${r.score}</li>`)
+        .join("");
+    });
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+Steps:
+
+npm init -y
+npm install express
+node server.js
+http://localhost:3000
+
+Project structure
+
+quiz-app/
+│── server.js
+│── public/
+│   └── index.html
+│── package.json
+
+
+
+
+
+Program 10
+
+Server.js
+
+const express = require("express");
+const mongoose = require("mongoose");
+const path = require("path");
+
+const app = express();
+const PORT = 3000;
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"));
+
+// MongoDB
+mongoose.connect("mongodb://127.0.0.1:27017/undertakingDB")
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.log(err));
+
+// Schema + Model (merged here instead of separate file)
+const Undertaking = mongoose.model("Undertaking", new mongoose.Schema({
+  name: String,
+  usn: String,
+  department: String,
+  reason: String,
+  date: String,
+  signature: String
+}));
+
+// Routes
+app.get("/", (req, res) =>
+  res.sendFile(path.join(__dirname, "public", "index.html"))
+);
+
+app.post("/submit", async (req, res) => {
+  try {
+    await Undertaking.create(req.body);
+    res.send("<h2>Submitted Successfully!</h2><a href='/'>Go Back</a>");
+  } catch (err) {
+    res.send("Error: " + err.message);
+  }
+});
+
+app.listen(PORT, () => console.log("Running on 3000"));
+
+
+index.html
+
+const express = require("express");
+const mongoose = require("mongoose");
+const path = require("path");
+
+const app = express();
+const PORT = 3000;
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"));
+
+// MongoDB
+mongoose.connect("mongodb://127.0.0.1:27017/undertakingDB")
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.log(err));
+
+// Schema + Model (merged here instead of separate file)
+const Undertaking = mongoose.model("Undertaking", new mongoose.Schema({
+  name: String,
+  usn: String,
+  department: String,
+  reason: String,
+  date: String,
+  signature: String
+}));
+
+// Routes
+app.get("/", (req, res) =>
+  res.sendFile(path.join(__dirname, "public", "index.html"))
+);
+
+app.post("/submit", async (req, res) => {
+  try {
+    await Undertaking.create(req.body);
+    res.send("<h2>Submitted Successfully!</h2><a href='/'>Go Back</a>");
+  } catch (err) {
+    res.send("Error: " + err.message);
+  }
+});
+
+app.listen(PORT, () => console.log("Running on 3000"));
+
+
+
+Project structure
+
+undertaking-form/
+│── models/
+│   └── Undertaking.js
+│── public/
+│   └── index.html
+│── server.js
+│── package.json
+
+Excecution steps:
+
+npm init -y
+npm install express mongoose body-parser
+node server.js
+Create DB in mongoDB
+•  Database Name: undertakingDB 
+•  Collection Name: undertakings
+
+
+
+Program 7
+
+Design and develop a login web page with strong password validation using react JS and store it in a file
+
+LoginPage.jsx
+import React, { useMemo, useState } from "react";
+
+function LoginPage() {
+  const [form, setForm] = useState({
+    email: "",
+    password: ""
+  });
+
+  const [message, setMessage] = useState("");
+
+  const checks = useMemo(() => {
+    return {
+      minLength: form.password.length >= 8,
+      uppercase: /[A-Z]/.test(form.password),
+      lowercase: /[a-z]/.test(form.password),
+      number: /\d/.test(form.password),
+      special: /[!@#$%^&*(),.?":{}|<>]/.test(form.password)
+    };
+  }, [form.password]);
+
+  const isPasswordValid = Object.values(checks).every(Boolean);
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!isEmailValid) {
+      setMessage("Please enter a valid email.");
+      return;
+    }
+
+    if (!isPasswordValid) {
+      setMessage("Password is not strong enough.");
+      return;
+    }
+
+    try {
+      const response = await fetch("http://localhost:5000/save-user", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(form)
+      });
+
+      const data = await response.json();
+      setMessage(data.message);
+      setForm({ email: "", password: "" });
+    } catch (error) {
+      setMessage("Error connecting to server.");
+    }
+  };
+
+  return (
+    <div style={styles.container}>
+      <div style={styles.box}>
+        <h2 style={styles.heading}>Login Page</h2>
+
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter email"
+            value={form.email}
+            onChange={handleChange}
+            style={styles.input}
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            value={form.password}
+            onChange={handleChange}
+            style={styles.input}
+          />
+
+          <div style={styles.rules}>
+            <p style={{ color: checks.minLength ? "green" : "red" }}>
+              At least 8 characters
+            </p>
+            <p style={{ color: checks.uppercase ? "green" : "red" }}>
+              One uppercase letter
+            </p>
+            <p style={{ color: checks.lowercase ? "green" : "red" }}>
+              One lowercase letter
+            </p>
+            <p style={{ color: checks.number ? "green" : "red" }}>
+              One number
+            </p>
+            <p style={{ color: checks.special ? "green" : "red" }}>
+              One special character
+            </p>
+          </div>
+
+          <button type="submit" style={styles.button}>
+            Login
+          </button>
+        </form>
+
+        {message && <p style={styles.message}>{message}</p>}
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    height: "100vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    background: "linear-gradient(to right, #dbeafe, #bfdbfe)"
+  },
+  box: {
+    backgroundColor: "white",
+    padding: "30px",
+    borderRadius: "12px",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
+    width: "350px"
+  },
+  heading: {
+    textAlign: "center",
+    marginBottom: "20px"
+  },
+  input: {
+    width: "100%",
+    padding: "10px",
+    marginBottom: "15px",
+    borderRadius: "6px",
+    border: "1px solid #ccc"
+  },
+  rules: {
+    marginBottom: "15px",
+    fontSize: "14px"
+  },
+  button: {
+    width: "100%",
+    padding: "10px",
+    backgroundColor: "#2563eb",
+    color: "white",
+    border: "none",
+    borderRadius: "6px",
+    cursor: "pointer"
+  },
+  message: {
+    marginTop: "15px",
+    textAlign: "center",
+    fontWeight: "bold"
+  }
+};
+
+export default LoginPage;
+
+
+
+App.js
+
+import LoginPage from "./LoginPage";
+
+function App() {
+  return <LoginPage />;
+}
+
+export default App;
+
+Server.js
+
+const express = require("express");
+const fs = require("fs");
+const cors = require("cors");
+
+const app = express();
+const PORT = 5000;
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Server is running...");
+});
+
+app.post("/save-user", (req, res) => {
+  const user = req.body;
+  let users = [];
+
+  if (fs.existsSync("users.json")) {
+    const data = fs.readFileSync("users.json", "utf8");
+    users = JSON.parse(data);
+  }
+
+  users.push(user);
+
+  fs.writeFileSync("users.json", JSON.stringify(users, null, 2));
+
+  res.json({
+    message: "User data stored successfully in users.json"
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+
+
+Run commands:
+cd loginapp
+npm start
+
+Another terminal
+cd loginapp
+node server.js
+
+
+
+
+
+
+
+Project structure
+
+loginapp/
+├── node_modules/
+├── public/
+├── src/
+│   ├── App.js
+│   └── LoginPage.jsx
+├── server.js
+├── package.json
+└── users.json
