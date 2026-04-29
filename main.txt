@@ -1,0 +1,1143 @@
+Program 1: Web page to display Result sheet using html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Result Sheet</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif; background:#f2f2f2;">
+<div style="width:900px; margin:auto; background:white; padding:20px; border:1px solid #ccc;">
+    <!-- Header with Logo -->
+    <table width="100%">
+        <tr>
+            <td width="120" align="center">
+                <img src="Screenshot 2026-03-01 135322.png" alt="College Logo" width="100">
+            </td>
+            <td align="center">
+                <h2 style="margin:0;">DAYANANDA SAGAR COLLEGE OF ENGINEERING</h2>
+                <p style="margin:3px 0;">(An Autonomous Institute Affiliated to VTU, Belagavi)</p>
+                <p style="margin:3px 0;">Shavige Malleshwara Hills, Kumaraswamy Layout, Bengaluru – 560078</p>
+                <p style="margin:3px 0;">Accredited by NAAC with ‘A’ Grade</p>
+            </td>
+        </tr>
+    </table>
+    <h3 style="text-align:center; text-decoration:underline; margin-top:20px;">
+        Grade Extract of IV Semester<br>
+        Bachelor of Information Science Engineering
+    </h3>
+    <!-- Student Details -->
+    <p><b>Name of the Student:</b> K AKANKSHA</p>
+    <p><b>USN / Roll No:</b> 1DS23IS069</p>
+    <p><b>Branch:</b> INFORMATION SCIENCE & ENGINEERING</p>
+    <p><b>Semester:</b> 4</p>
+    <p><b>Examination:</b> August 2025</p>
+    <!-- Result Table -->
+    <table border="1" cellspacing="0" cellpadding="8" width="100%">
+        <tr>
+            <th>Sl. No</th>
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Credits</th>
+            <th>Grade</th>
+            <th>Grade Points</th>
+        </tr>
+        <tr>
+            <td align="center">1</td>
+            <td align="center">22MAT41A</td>
+            <td>Discrete Mathematical Structures</td>
+            <td align="center">3</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">2</td>
+            <td align="center">22IS42</td>
+            <td>Computer Organization and Architecture</td>
+            <td align="center">3</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">3</td>
+            <td align="center">22IS43</td>
+            <td>Design & Analysis of Algorithms</td>
+            <td align="center">4</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">4</td>
+            <td align="center">22IS44</td>
+            <td>Database Management Systems</td>
+            <td align="center">4</td>
+            <td align="center">A+</td>
+            <td align="center">9</td>
+        </tr>
+        <tr>
+            <td align="center">5</td>
+            <td align="center">22ISL45</td>
+            <td>Java Laboratory</td>
+            <td align="center">1</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">6</td>
+            <td align="center">22IS464</td>
+            <td>Advanced Java Programming</td>
+            <td align="center">3</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">7</td>
+            <td align="center">22ISL473</td>
+            <td>Web Development Lab</td>
+            <td align="center">1</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">8</td>
+            <td align="center">22UH48</td>
+            <td>Universal Human Values</td>
+            <td align="center">1</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">9</td>
+            <td align="center">22IS49</td>
+            <td>Mini Project - I</td>
+            <td align="center">2</td>
+            <td align="center">O</td>
+            <td align="center">10</td>
+        </tr>
+        <tr>
+            <td align="center">10</td>
+            <td align="center">22NS491</td>
+            <td>National Service Scheme</td>
+            <td align="center">0</td>
+            <td align="center">P</td>
+            <td align="center">0</td>
+        </tr>
+    </table>
+    <p style="margin-top:15px;"><b>SGPA:</b> 9.82</p>
+    <p style="font-size:13px;">
+        <b>Letter Grades:</b><br>
+        O – Outstanding (≥90), A+ – Excellent (≥80), A – Very Good (≥70),<br>
+        B+ – Good (≥60), B – Above Average (≥55), C – Average (≥50),<br>
+        P – Pass (≥40), F – Fail (<40)
+    </p>
+    <p style="font-size:12px; font-style:italic;">
+        Note: Results are provisional and for immediate information only.
+    </p>
+</div>
+</body>
+</html>
+
+================================================================================
+Program 2: Course registration form
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration Form </title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        /* Header Styling */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 10px 40px;
+        }
+        .header img {
+            width: 120px;
+            height: auto;
+        }
+        .header-text {
+            flex: 1;
+            text-align: center;
+        }
+        .header-text h1 {
+            margin: 0;
+            font-weight: bold;
+        }
+        .header-text h2 {
+            margin: 5px 0 0 0;
+            font-weight: normal;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+        table {
+            margin: 0 auto;
+            width: 80%;
+            border-collapse: collapse;
+        }
+        input, select {
+            font-size: 16px;
+            padding: 8px;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="Screenshot 2026-03-01 135322.png" alt="header Dayananda Sagar">
+        <div class="header-text">
+            <h1>DAYANANDA SAGAR COLLEGE OF ENGINEERING</h1>
+            <h2>Even Semester Course Registration Form</h2>
+        </div>
+    </div>
+    <form>
+        <table style="margin: 0 auto; border-collapse: collapse;">
+            <tr>
+                <th>Sl No</th>
+                <th>Description</th>
+                <th>Details</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Name of Student</td>
+                <td><input type="text" id="name" name="name" placeholder="Enter the name" required></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Department</td>
+                <td>
+                    <select id="department" name="department" required>
+                        <option value="CSE">CSE</option>
+                        <option value="ISE">ISE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="MECH">MECH</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Semester</td>
+                <td>
+                    <select id="semester" name="semester" required>
+                        <option value="4th">4th</option>
+                        <option value="5th">5th</option>
+                        <option value="6th" selected>6th</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>USN</td>
+                <td><input type="text" id="usn" name="usn" maxlength="10" pattern="[0-9]{10}" required></td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Email ID</td>
+                <td><input type="email" id="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Core Subjects (6th Sem)</td>
+                <td>
+                    <input type="checkbox" id="bda" name="subjects" value="Big Data Analytics">
+                    <label for="bda">Big Data Analytics</label><br>
+                    <input type="checkbox" id="fsd" name="subjects" value="Full Stack Development">
+                    <label for="fsd">Full Stack Development</label><br>
+                    <input type="checkbox" id="sest" name="subjects" value="Software Engineering and Software Testing">
+                    <label for="sest">Software Engineering and Software Testing</label><br>
+                    <input type="checkbox" id="bfe" name="subjects" value="Biology For Engineers">
+                    <label for="bfe">Biology For Engineers</label>
+                </td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Elective 1</td>
+                <td>
+                    <select id="elective1" name="elective1" required>
+                        <option value="Cyber Security">Cyber Security</option>
+                        <option value="Data Mining">Data Mining</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Elective 2</td>
+                <td>
+                    <select id="elective2" name="elective2" required>
+                        <option value="Gen AI">Gen AI</option>
+                        <option value="DevOps">DevOps</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Open Elective</td>
+                <td>
+                    <select id="openelective" name="openelective" required>
+                        <option value="Robotics and Programming">Robotics and Programming</option>
+                        <option value="Cyber Law">Cyber Law</option>
+                        <option value="Computer Vision">Computer Vision</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Fees Paid</td>
+                <td>
+                    <select id="fees" name="fees" required>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>Upload Document</td>
+                <td><input type="file" id="document" name="document"></td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>Signature</td>
+                <td><input type="text" id="signature" name="signature" required></td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: center;"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
+
+================================================================================
+Program 3: Create a card / CSS Layout Techniques
+<!DOCTYPE html>
+<html>
+<head>
+<title>Program 3</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+<div class="college-header">DAYANANDA SAGAR COLLEGE OF ENGINEERING</div>
+<div class="main-title">Engineering Lab Experiment</div>
+<div class="experiment"><b>Experiment:</b> CSS Layout Techniques - Float, Flex, Grid</div>
+<div class="objective"><b>Objective:</b> Demonstrate CSS Float, Flexbox & Grid.</div>
+<hr>
+<div class="task-title">Task 1: CSS Float</div>
+<p>Arrange the images with text using CSS Float.</p>
+<div class="output-bar">Output:</div>
+<div class="float-area">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" class="left">
+<div class="text"><b>Floating Image</b><br>Text wrapped around image.</div>
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" class="right">
+<div class="text right-text"><b>Another Image</b><br>Text beside it.</div>
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" width="100" height="100" class="left">
+<div class="text"><b>Floating Image</b><br>More wrapped content.</div>
+<div class="clear"></div>
+</div>
+<hr>
+<div class="task-title">Task 2: Flexbox Layout</div>
+<p>Create a responsive card layout using Flexbox.</p>
+<div class="output-bar">Output:</div>
+<div class="flex">
+<div class="card"><b>Card 1</b><p>Flexbox example.</p><button>Read More</button></div>
+<div class="card"><b>Card 2</b><p>Another flex item.</p><button>Read More</button></div>
+<div class="card"><b>Card 3</b><p>Flexible layout.</p><button>Read More</button></div>
+</div>
+<hr>
+<div class="task-title">Task 3: CSS Grid Layout</div>
+<p>Build a responsive grid layout.</p>
+<div class="output-bar">Output:</div>
+<div class="grid">
+<div class="header">Header</div>
+<div class="sidebar">Sidebar</div>
+<div class="content">Content</div>
+<div class="aside">Aside</div>
+<div class="box red">Box 1</div>
+<div class="box blue">Box 2</div>
+<div class="box red">Box 3</div>
+</div>
+<div class="footer">
+<b>Supervisor:</b> Prof. Ashok T<br><br>
+<b>Students:</b><br>
+Nishant R: 1DS21IS039<br>
+Ananya K: 1DS21IS058<br>
+Priyanka J: 1DS21IS074<br>
+Priyanaj A: 1DS21IS074
+</div>
+</div>
+</body>
+</html>
+
+================================================================================
+Program 4: Student Result Analyzer (HTML, CSS, JS)
+
+-- index.html --
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Student Result Analyzer</h1>
+<table id="marksTable">
+    <tr>
+        <th>Student</th>
+        <th>Math</th>
+        <th>Science</th>
+        <th>English</th>
+    </tr>
+</table>
+<button onclick="addRow()">Add Student</button>
+<button onclick="calculateResults()">Calculate Results</button>
+<div id="result"></div>
+<script src="script.js"></script>
+</body>
+</html>
+
+-- style.css --
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    text-align: center;
+}
+h1 {
+    color: #333;
+}
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 70%;
+    background: white;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #007BFF;
+    color: white;
+}
+input {
+    width: 60px;
+    padding: 5px;
+}
+button {
+    padding: 10px 20px;
+    margin: 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+button:hover {
+    background-color: #218838;
+}
+#result {
+    width: 80%;
+    margin: auto;
+    text-align: left;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+-- script.js --
+let studentCount = 0;
+const passMark = 40;
+function addRow() {
+    studentCount++;
+    const table = document.getElementById("marksTable");
+    const row = table.insertRow();
+    row.insertCell(0).innerHTML = "Student " + studentCount;
+    for (let i = 1; i <= 3; i++) {
+        const cell = row.insertCell(i);
+        cell.innerHTML = "<input type='number' min='0' max='100'>";
+    }
+}
+function calculateResults() {
+    const table = document.getElementById("marksTable");
+    const rows = table.rows;
+    if (rows.length <= 1) {
+        alert("Please add student data!");
+        return;
+    }
+    let subjects = ["Math", "Science", "English"];
+    let max = [0, 0, 0];
+    let min = [100, 100, 100];
+    let passCount = [0, 0, 0];
+    let failCount = [0, 0, 0];
+    let overallPass = 0;
+    let overallFail = 0;
+    for (let i = 1; i < rows.length; i++) {
+        let studentPassedAll = true;
+        for (let j = 1; j <= 3; j++) {
+            let mark = parseInt(rows[i].cells[j].children[0].value) || 0;
+            if (mark > max[j - 1]) max[j - 1] = mark;
+            if (mark < min[j - 1]) min[j - 1] = mark;
+            if (mark >= passMark) {
+                passCount[j - 1]++;
+            } else {
+                failCount[j - 1]++;
+                studentPassedAll = false;
+            }
+        }
+        if (studentPassedAll) {
+            overallPass++;
+        } else {
+            overallFail++;
+        }
+    }
+    let totalStudents = rows.length - 1;
+    let overallPassPercent = ((overallPass / totalStudents) * 100).toFixed(2);
+    let overallFailPercent = ((overallFail / totalStudents) * 100).toFixed(2);
+    let output = "<h2>Result Summary</h2>";
+    for (let i = 0; i < 3; i++) {
+        output += "<h3>" + subjects[i] + "</h3>";
+        output += "Max Marks: " + max[i] + "<br>";
+        output += "Min Marks: " + min[i] + "<br>";
+        output += "Passed: " + passCount[i] + "<br>";
+        output += "Failed: " + failCount[i] + "<br><br>";
+    }
+    output += "<h3>Overall Result</h3>";
+    output += "Overall Pass Percentage: " + overallPassPercent + "%<br>";
+    output += "Overall Fail Percentage: " + overallFailPercent + "%<br>";
+    document.getElementById("result").innerHTML = output;
+}
+
+================================================================================
+Program 5: Online voting website (HTML, CSS, JS)
+
+-- index.html --
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Programming Language Voting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h1>Vote for Best Programming Language</h1>
+<div id="languages"></div>
+<h2>Results</h2>
+<div id="results"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+
+-- style.css --
+body{
+font-family: Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:400px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+.language{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+padding:10px;
+background:#eee;
+border-radius:6px;
+}
+button{
+padding:5px 10px;
+border:none;
+background:#007BFF;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+button:hover{
+background:#0056b3;
+}
+.result{
+margin:5px 0;
+font-weight:bold;
+}
+
+-- script.js --
+const languages = [
+{name:"JavaScript", votes:0},
+{name:"Python", votes:0},
+{name:"Java", votes:0},
+{name:"C++", votes:0},
+{name:"Go", votes:0}
+];
+const langContainer = document.getElementById("languages");
+const resultContainer = document.getElementById("results");
+const renderLanguages = () => {
+langContainer.innerHTML = languages
+.map((lang,index)=>`
+<div class="language">
+<span>${lang.name}</span>
+<button onclick="vote(${index})">Vote</button>
+</div>
+`)
+.join("");
+};
+const renderResults = () => {
+resultContainer.innerHTML = languages
+.map(lang => `
+<div class="result">
+${lang.name} : ${lang.votes} votes
+</div>
+`)
+.join("");
+};
+const vote = (index) => {
+languages[index].votes++;
+renderResults();
+};
+renderLanguages();
+renderResults();
+
+================================================================================
+Program 6: JS program to create objects and display functions
+// =======================================
+// Creating Objects in 4 Different Ways
+// =======================================
+// 1. Object Literal
+const student = {
+    name: "Akanksha",
+    age: 21,
+    course: "ISE"
+};
+// 2. Using new Object()
+const employee = new Object();
+employee.id = 101;
+employee.name = "Rahul";
+employee.department = "IT";
+// 3. Constructor Function
+function Car(brand, model) {
+    this.brand = brand;
+    this.model = model;
+}
+const car1 = new Car("Toyota", "Camry");
+// 4. Using Object.create()
+const personProto = {
+    greet: function () {
+        return "Hello!";
+    }
+};
+const person = Object.create(personProto);
+person.name = "Priya";
+person.city = "Bangalore";
+// =======================================
+// Display Objects
+// =======================================
+console.log("1. Object Literal:", student);
+console.log("2. new Object():", employee);
+console.log("3. Constructor Function:", car1);
+console.log("4. Object.create():", person);
+// =======================================
+// Functions in 4 Different Ways
+// =======================================
+// 1. Named Function
+function add(a, b) {
+    return a + b;
+}
+// 2. Arrow Function
+const multiply = (a, b) => a * b;
+// 3. Anonymous Function
+const subtract = function (a, b) {
+    return a - b;
+};
+// 4. Expression Function
+const divide = function divideFunc(a, b) {
+    return a / b;
+};
+// =======================================
+// Display Function Outputs
+// =======================================
+console.log("Named Function (Add):", add(10, 5));
+console.log("Arrow Function (Multiply):", multiply(10, 5));
+console.log("Anonymous Function (Subtract):", subtract(10, 5));
+console.log("Expression Function (Divide):", divide(10, 5));
+// =======================================
+// Iterate Operation on Object Literal
+// =======================================
+console.log("Iterating student object:");
+for (let key in student) {
+    console.log(key + " : " + student[key]);
+}
+
+================================================================================
+Program 7: Login web page with strong password validation (React & Node)
+
+-- LoginPage.jsx --
+import React, { useMemo, useState } from "react";
+function LoginPage() {
+  const [form, setForm] = useState({
+    email: "",
+    password: ""
+  });
+const [message, setMessage] = useState("");
+  const checks = useMemo(() => {
+    return {
+      minLength: form.password.length >= 8,
+      uppercase: /[A-Z]/.test(form.password),
+      lowercase: /[a-z]/.test(form.password),
+      number: /\d/.test(form.password),
+      special: /[!@#$%^&*(),.?":{}|<>]/.test(form.password)
+    };
+  }, [form.password]);
+  const isPasswordValid = Object.values(checks).every(Boolean);
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!isEmailValid) {
+      setMessage("Please enter a valid email.");
+      return;
+    }
+    if (!isPasswordValid) {
+      setMessage("Password is not strong enough.");
+      return;
+    }
+    try {
+      const response = await fetch("http://localhost:5000/save-user", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(form)
+      });
+const data = await response.json();
+      setMessage(data.message);
+      setForm({ email: "", password: "" });
+} catch (error) {
+      setMessage("Error connecting to server.");
+    }
+  };
+return (
+    <div style={styles.container}>
+      <div style={styles.box}>
+        <h2 style={styles.heading}>Login Page</h2>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter email"
+            value={form.email}
+            onChange={handleChange}
+            style={styles.input}
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            value={form.password}
+            onChange={handleChange}
+            style={styles.input}
+          />
+          <div style={styles.rules}>
+            <p style={{ color: checks.minLength ? "green" : "red" }}>
+              At least 8 characters
+            </p>
+            <p style={{ color: checks.uppercase ? "green" : "red" }}>
+              One uppercase letter
+            </p>
+            <p style={{ color: checks.lowercase ? "green" : "red" }}>
+              One lowercase letter
+            </p>
+            <p style={{ color: checks.number ? "green" : "red" }}>
+              One number
+            </p>
+            <p style={{ color: checks.special ? "green" : "red" }}>
+              One special character
+            </p>
+          </div>
+          <button type="submit" style={styles.button}>
+            Login
+          </button>
+        </form>
+        {message && <p style={styles.message}>{message}</p>}
+</div>
+    </div>
+  );
+}
+const styles = {
+  container: {
+    height: "100vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    background: "linear-gradient(to right, #dbeafe, #bfdbfe)"
+  },
+  box: {
+    backgroundColor: "white",
+    padding: "30px",
+    borderRadius: "12px",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
+    width: "350px"
+  },
+  heading: {
+    textAlign: "center",
+    marginBottom: "20px"
+  },
+  input: {
+    width: "100%",
+    padding: "10px",
+    marginBottom: "15px",
+    borderRadius: "6px",
+    border: "1px solid #ccc"
+  },
+  rules: {
+    marginBottom: "15px",
+    fontSize: "14px"
+  },
+  button: {
+    width: "100%",
+    padding: "10px",
+    backgroundColor: "#2563eb",
+    color: "white",
+    border: "none",
+    borderRadius: "6px",
+    cursor: "pointer"
+  },
+  message: {
+    marginTop: "15px",
+    textAlign: "center",
+    fontWeight: "bold"
+  }
+};
+export default LoginPage;
+
+-- App.js --
+import LoginPage from "./LoginPage";
+function App() {
+  return <LoginPage />;
+}
+export default App;
+
+-- Server.js --
+const express = require("express");
+const fs = require("fs");
+const cors = require("cors");
+const app = express();
+const PORT = 5000;
+app.use(cors());
+app.use(express.json());
+app.get("/", (req, res) => {
+  res.send("Server is running...");
+});
+app.post("/save-user", (req, res) => {
+  const user = req.body;
+  let users = [];
+  if (fs.existsSync("users.json")) {
+    const data = fs.readFileSync("users.json", "utf8");
+    users = JSON.parse(data);
+  }
+  users.push(user);
+  fs.writeFileSync("users.json", JSON.stringify(users, null, 2));
+  res.json({
+    message: "User data stored successfully in users.json"
+  });
+});
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+
+================================================================================
+Program 8: Node.js program to get files or directories in json format
+const fs = require("fs");
+const path = require("path");
+const folderPath = "./"; // current folder
+fs.readdir(folderPath, { withFileTypes: true }, (err, items) => {
+    if (err) {
+        console.log(JSON.stringify({ error: err.message }, null, 2));
+        return;
+    }
+    const result = items.map(item => ({
+        name: item.name,
+        type: item.isDirectory() ? "directory" : "file"
+    }));
+    console.log(JSON.stringify(result, null, 2));
+});
+
+================================================================================
+Program 9: Quiz app using Node.js
+
+-- server.js --
+const express = require("express");
+const app = express();
+app.use(express.json());
+app.use(express.static("public"));
+let users = [];
+let results = [];
+// Register
+app.post("/register", (req, res) => {
+  users.push(req.body);
+  res.send("Registered");
+});
+// Login
+app.post("/login", (req, res) => {
+  const user = users.find(
+    u => u.username === req.body.username && u.password === req.body.password
+  );
+  res.send(user ? "Success" : "Fail");
+});
+// Submit quiz
+app.post("/submit", (req, res) => {
+  results.push(req.body);
+  res.send("Saved");
+});
+// Get results
+app.get("/results", (req, res) => {
+  res.json(results);
+});
+app.listen(3000, () => console.log("Running on 3000"));
+
+-- index.html --
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Register</h3>
+<input id="ruser" placeholder="user">
+<input id="rpass" placeholder="pass">
+<button onclick="register()">Register</button>
+<h3>Login</h3>
+<input id="luser" placeholder="user">
+<input id="lpass" placeholder="pass">
+<button onclick="login()">Login</button>
+<div id="quiz" style="display:none;">
+  <h3>Quiz</h3>
+  <p>1. 2+2?</p>
+  <input type="radio" name="q1" value="4">4
+  <input type="radio" name="q1" value="3">3
+  <p>2. Capital of India?</p>
+  <input type="radio" name="q2" value="Delhi">Delhi
+  <input type="radio" name="q2" value="Mumbai">Mumbai
+  <p>3. JS?</p>
+  <input type="radio" name="q3" value="JavaScript">JavaScript
+  <input type="radio" name="q3" value="Java">Java
+  <br><br>
+  <button onclick="submitQuiz()">Submit</button>
+</div>
+<br><br>
+<button onclick="viewResults()">View Results</button>
+<h3>Results:</h3>
+<ul id="resultList"></ul>
+<script>
+let user = "";
+// Register
+function register() {
+  fetch("/register", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      username: ruser.value,
+      password: rpass.value
+    })
+  }).then(r => r.text()).then(alert);
+}
+// Login
+function login() {
+  fetch("/login", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      username: luser.value,
+      password: lpass.value
+    })
+  })
+  .then(r => r.text())
+  .then(d => {
+    if (d === "Success") {
+      user = luser.value;
+      quiz.style.display = "block";
+    } else alert("Fail");
+  });
+}
+// Submit Quiz
+function submitQuiz() {
+  let s = 0;
+  if (document.querySelector('input[name="q1"]:checked')?.value === "4") s++;
+  if (document.querySelector('input[name="q2"]:checked')?.value === "Delhi") s++;
+  if (document.querySelector('input[name="q3"]:checked')?.value === "JavaScript") s++;
+  fetch("/submit", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ username: user, score: s })
+  }).then(() => alert("Score: " + s));
+}
+// View Results
+function viewResults() {
+  fetch("/results")
+    .then(r => r.json())
+    .then(data => {
+      resultList.innerHTML = "";
+      data.forEach(r => {
+        let li = document.createElement("li");
+        li.textContent = r.username + " : " + r.score;
+        resultList.appendChild(li);
+      });
+    });
+}
+</script>
+</body>
+</html>
+
+================================================================================
+Program 10: Undertaking form using Express.js and MongoDB
+
+-- server.js --
+const express = require("express");
+const mongoose = require("mongoose");
+const bodyParser = require("body-parser");
+const path = require("path");
+const Undertaking = require("./models/Undertaking");
+const app = express();
+const PORT = 3000;
+// Middleware
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static("public"));
+// MongoDB Connection
+mongoose.connect("mongodb://127.0.0.1:27017/undertakingDB", {
+})
+.then(() => console.log("MongoDB connected"))
+.catch((err) => console.log("MongoDB connection error:", err));
+// Route to open form
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+// Route to save form
+app.post("/submit", async (req, res) => {
+  try {
+    const formData = new Undertaking({
+      name: req.body.name,
+      usn: req.body.usn,
+      department: req.body.department,
+      reason: req.body.reason,
+      date: req.body.date,
+      signature: req.body.signature
+    });
+    await formData.save();
+    res.send("<h2>Undertaking form submitted successfully!</h2><a href='/'>Go Back</a>");
+  } catch (error) {
+    res.send("Error saving form: " + error.message);
+  }
+});
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
+
+-- Undertaking.js --
+const mongoose = require("mongoose");
+const undertakingSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true
+  },
+  usn: {
+    type: String,
+    required: true
+  },
+  department: {
+    type: String,
+    required: true
+  },
+  reason: {
+    type: String,
+    required: true
+  },
+  date: {
+    type: String,
+    required: true
+  },
+  signature: {
+    type: String,
+    required: true
+  }
+});
+module.exports = mongoose.model("Undertaking", undertakingSchema);
+
+-- index.html --
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Undertaking Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 30px;
+    }
+    .container {
+      width: 450px;
+      background: white;
+      padding: 25px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    textarea {
+      resize: none;
+      height: 90px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Undertaking Form</h2>
+    <form action="/submit" method="POST">
+      <input type="text" name="name" placeholder="Enter Name" required>
+      <input type="text" name="usn" placeholder="Enter USN" required>
+      <input type="text" name="department" placeholder="Enter Department" required>
+      <textarea name="reason" placeholder="Enter Reason" required></textarea>
+      <input type="date" name="date" required>
+      <input type="text" name="signature" placeholder="Enter Signature" required>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>
