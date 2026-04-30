@@ -282,46 +282,49 @@ app.listen(PORT, () => console.log("Running on 3000"));
 
 index.html
 
-const express = require("express");
-const mongoose = require("mongoose");
-const path = require("path");
+<!DOCTYPE html>
+<html>
+<head>
+<title>Undertaking Form</title>
+</head>
 
-const app = express();
-const PORT = 3000;
+<body style="font-family:Arial; background:#f4f6f9; padding:30px;">
 
-app.use(express.urlencoded({ extended: true }));
-app.use(express.static("public"));
+<div style="width:450px; background:white; padding:25px; margin:auto;
+border-radius:10px; box-shadow:0 0 10px gray;">
 
-// MongoDB
-mongoose.connect("mongodb://127.0.0.1:27017/undertakingDB")
-  .then(() => console.log("MongoDB connected"))
-  .catch(err => console.log(err));
+<h2 style="text-align:center;">Undertaking Form</h2>
 
-// Schema + Model (merged here instead of separate file)
-const Undertaking = mongoose.model("Undertaking", new mongoose.Schema({
-  name: String,
-  usn: String,
-  department: String,
-  reason: String,
-  date: String,
-  signature: String
-}));
+<form action="/submit" method="POST">
 
-// Routes
-app.get("/", (req, res) =>
-  res.sendFile(path.join(__dirname, "public", "index.html"))
-);
+<input name="name" placeholder="Enter Name" required
+style="width:100%; padding:10px; margin:10px 0;">
 
-app.post("/submit", async (req, res) => {
-  try {
-    await Undertaking.create(req.body);
-    res.send("<h2>Submitted Successfully!</h2><a href='/'>Go Back</a>");
-  } catch (err) {
-    res.send("Error: " + err.message);
-  }
-});
+<input name="usn" placeholder="Enter USN" required
+style="width:100%; padding:10px; margin:10px 0;">
 
-app.listen(PORT, () => console.log("Running on 3000"));
+<input name="department" placeholder="Enter Department" required
+style="width:100%; padding:10px; margin:10px 0;">
+
+<textarea name="reason" placeholder="Enter Reason" required
+style="width:100%; padding:10px; margin:10px 0; height:90px;"></textarea>
+
+<input type="date" name="date" required
+style="width:100%; padding:10px; margin:10px 0;">
+
+<input name="signature" placeholder="Enter Signature" required
+style="width:100%; padding:10px; margin:10px 0;">
+
+<button style="width:100%; padding:10px; background:#007bff; color:white; border:none;">
+Submit
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
 
 
 
